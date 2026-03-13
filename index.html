@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bloco de Notas</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #f5f5f5;
+      }
+
+      main {
+        width: min(90vw, 700px);
+        padding: 1rem;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        margin-top: 0;
+      }
+
+      #nota {
+        width: 100%;
+        min-height: 320px;
+        padding: 0.75rem;
+        resize: vertical;
+        font-size: 1rem;
+        box-sizing: border-box;
+      }
+
+      .acoes {
+        margin-top: 0.75rem;
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      button {
+        padding: 0.6rem 1rem;
+        border: 0;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      #salvar {
+        background: #2e7d32;
+        color: white;
+      }
+
+      #limpar {
+        background: #c62828;
+        color: white;
+      }
+
+      #status {
+        margin: 0.6rem 0 0;
+        color: #444;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Bloco de Notas</h1>
+      <textarea id="nota" placeholder="Escreva sua nota aqui..."></textarea>
+      <div class="acoes">
+        <button id="salvar" type="button">Salvar</button>
+        <button id="limpar" type="button">Limpar</button>
+      </div>
+      <p id="status"></p>
+    </main>
+
+    <script>
+      const nota = document.getElementById('nota');
+      const salvar = document.getElementById('salvar');
+      const limpar = document.getElementById('limpar');
+      const status = document.getElementById('status');
+      const chave = 'bloco-notas-texto';
+
+      const textoSalvo = localStorage.getItem(chave);
+      if (textoSalvo) {
+        nota.value = textoSalvo;
+        status.textContent = 'Nota restaurada automaticamente.';
+      }
+
+      salvar.addEventListener('click', () => {
+        localStorage.setItem(chave, nota.value);
+        status.textContent = 'Nota salva no navegador.';
+      });
+
+      limpar.addEventListener('click', () => {
+        nota.value = '';
+        localStorage.removeItem(chave);
+        status.textContent = 'Nota limpa.';
+      });
+    </script>
+  </body>
+</html>
